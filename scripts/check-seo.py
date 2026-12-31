@@ -123,6 +123,8 @@ def check_metadata(pages):
         description = page.meta.get("description", "")
         check(page.h1 == 1, f"{route} has {page.h1} <h1> elements")
         check(0 < len(page.title) <= 60, f"{route} title is {len(page.title)} characters")
+        check("Oqra Cam" in page.title, f"{route} title doesn't say Oqra Cam")
+        check("Oqra Cam" in page.meta.get("og:title", ""), f"{route} og:title doesn't say Oqra Cam")
         check(0 < len(description) <= 160, f"{route} description is {len(description)} characters")
         check(page.canonical == SITE + route, f"{route} canonical is {page.canonical!r}")
         check(page.title not in titles, f"{route} shares its title with {titles.get(page.title)}")

@@ -3,7 +3,7 @@
 
     python3 scripts/build-recipes.py render   photos, QR codes and preview images
     python3 scripts/build-recipes.py pages    recipes.html, recipes/*.html, their sitemap entries
-    python3 scripts/build-recipes.py check    fails if a committed page is out of date
+    python3 scripts/build-recipes.py check    fails if a page, photo or QR code is out of date
 
 Needs a FilmBo checkout ($FILMBO_REPO, default ~/FilmBo) with its renderer built:
 
@@ -12,6 +12,7 @@ Needs a FilmBo checkout ($FILMBO_REPO, default ~/FilmBo) with its renderer built
 `render` also needs Pillow, cwebp, and the originals in assets/SamplePhotos. If those are
 offloaded to iCloud, download them first: the renderer looks frozen while it waits.
 """
+import io
 import json
 import os
 import subprocess
@@ -25,6 +26,8 @@ FILMBO = Path(os.environ.get("FILMBO_REPO", "~/FilmBo")).expanduser()
 PRESETS = FILMBO / "Packages/FilmBoCore/Sources/FilmBoCore/Resources/DefaultPresets"
 RENDERER = FILMBO / "Tools/CalibrationHarness/.build/release/filmbo-calibrate"
 IMAGES = ROOT / "assets/img/recipes"
+# The recipe each committed photo and QR code was made from, written by `render`.
+RENDERED = ROOT / "scripts/recipes-rendered.json"
 SIDE = 1024
 
 # Top edge of each square crop, in pixels of the 1366-tall photo. Park stays at the top:
@@ -44,12 +47,25 @@ def share_link(name):
     return result.stdout.strip()
 
 
+def share_links():
+    return {slug: share_link(name) for slug, name in presets().items()}
+
+
+def srgb(image):
+    """iPhone photos are Display P3; without converting, browsers show them too dull."""
+    from PIL import ImageCms, ImageOps
+    profile = ImageCms.ImageCmsProfile(io.BytesIO(image.info["icc_profile"]))
+    # Upright first: converting drops the rotation tag.
+    return ImageCms.profileToProfile(ImageOps.exif_transpose(image), profile, ImageCms.createProfile("sRGB"),
+                                     outputMode="RGB")
+
+
 def square(image, top):
     return image.crop((0, top, image.width, top + image.width))
 
 
 def render():
-    from PIL import Image, ImageOps
+    from PIL import Image
 
     def save(image, path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -65,7 +81,7 @@ def render():
                 original = work / "original.jpg"
                 subprocess.run(["sips", "-s", "format", "jpeg", "-Z", "1366", f"{source}.heic", "--out", original],
                                check=True, capture_output=True)
-                save(square(ImageOps.exif_transpose(Image.open(original)), top), IMAGES / "original/snow.webp")
+                save(square(srgb(Image.open(original)), top), IMAGES / "original/snow.webp")
             for slug, name in presets().items():
                 developed = work / "developed.png"
                 subprocess.run([RENDERER, PRESETS / f"{name}.fbp", "--dng", f"{source}.dng", "--develop", developed],
@@ -78,9 +94,11 @@ def render():
                     wide = image.resize((1200, round(image.height * 1200 / image.width)), Image.LANCZOS)
                     wide.crop((0, 420, 1200, 1050)).save(IMAGES / slug / "preview.jpg", quality=86, optimize=True)
                 print(slug, photo, flush=True)
-    for slug, name in presets().items():
-        subprocess.run(["swift", ROOT / "scripts/make-qr.swift", share_link(name), IMAGES / slug / "qr.png"], check=True)
+    links = share_links()
+    for slug, link in links.items():
+        subprocess.run(["swift", ROOT / "scripts/make-qr.swift", link, IMAGES / slug / "qr.png"], check=True)
         print(slug, "qr", flush=True)
+    RENDERED.write_text(json.dumps(links, indent=2) + "\n")
 
 
 STORE = "https://apps.apple.com/app/oqra-cam/id6797194544"
@@ -208,9 +226,9 @@ def recipe_page(recipe, link, previous, following):
       <div>
         <h2>Shoot with {escape(name)}</h2>
         <p>{escape(name)} comes with Oqra Cam. Want a fresh copy to take apart and
-          change? Scan the code with your iPhone, or copy the link and paste it
-          under Import Recipe. In Safari on iPhone, you can also tap Open at the
-          top of this page.</p>
+          change? Scan the code with your iPhone. Or copy the link, tap + in your
+          collection, choose Import Recipe, and paste it. In Safari on iPhone, you
+          can also tap Open at the top of this page.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="{STORE}">Get Oqra Cam</a>
           <button class="btn" type="button" data-copy="{link}">Copy recipe link</button>
@@ -286,6 +304,10 @@ def check():
              if not path.is_file() or path.read_text() != contents]
     if stale:
         sys.exit("Out of date, run `build-recipes.py pages` (and `render` if a preset changed): " + ", ".join(stale))
+    rendered = json.loads(RENDERED.read_text())
+    old = [slug for slug, link in share_links().items() if rendered.get(slug) != link]
+    if old:
+        sys.exit("Photos and QR codes are from an older recipe, run `build-recipes.py render`: " + ", ".join(old))
     print("Recipe pages match the app's presets")
 
 

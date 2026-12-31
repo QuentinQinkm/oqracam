@@ -50,9 +50,10 @@ with `CIRAWFilter`, then centre-crop to 1024² and encode with `cwebp -q 80`.
 `sitemap.xml` are generated and committed. The copy is in `scripts/recipes.json`.
 After a preset changes in the app, or to edit the copy:
 
-- `python3 scripts/build-recipes.py render`: photos, QR codes, preview images
+- `python3 scripts/build-recipes.py render`: photos, QR codes, preview images.
+  Grain is random, so every photo changes slightly; commit only the presets you meant to update
 - `python3 scripts/build-recipes.py pages`: the pages and sitemap entries
-- `python3 scripts/build-recipes.py check`: fails if a page is behind the app
+- `python3 scripts/build-recipes.py check`: fails if a page, photo or QR code is behind the app
 
 Then run `python3 scripts/check-seo.py`, which checks every page's title, description,
 preview image, links and sitemap entry. Add `--live https://oqra.app` after a deploy.

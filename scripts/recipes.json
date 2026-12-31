@@ -2,11 +2,11 @@
   {
     "slug": "std",
     "name": "STD",
-    "line": "True to the scene, a little richer",
-    "description": "STD is the look Oqra starts with. Color stays close to what you saw, slightly richer, with visible grain. The best base for building your own.",
-    "about": "STD is the look Oqra starts with, and the easiest place to begin. Color stays close to what you saw, with a little more of it: reds stay red, leaves stay green, and a blue sky leans slightly toward cyan. Contrast is moderate, so snow keeps its texture while shadows stay dark. Grain shows in flat areas like sky and hides in busy ones. If you want to build your own look, start here. It has no strong opinion to undo, so every change you make is easy to see.",
+    "line": "Close to the scene, with visible grain",
+    "description": "STD is the look Oqra starts with. Color stays close to what you saw, contrast is moderate, and grain is visible. The best base for building your own.",
+    "about": "STD is the look Oqra starts with, and the easiest place to begin. Color stays close to what you saw: reds stay red, leaves stay green, and a blue sky leans slightly toward cyan. Contrast is moderate, so snow keeps its texture while shadows stay dark. Grain shows in flat areas like sky and hides in busy ones. If you want to build your own look, start here. It has no strong opinion to undo, so every change you make is easy to see.",
     "traits": [
-      "Natural color, slightly richer",
+      "Natural color",
       "Moderate contrast",
       "Visible grain, light glow"
     ],
@@ -21,12 +21,12 @@
     "slug": "pocket",
     "name": "Pocket",
     "line": "Cool, plain color from the compact camera years",
-    "description": "Pocket borrows from the small digital cameras people carried before phones. Cooler reds, quieter greens, darker corners, and plenty of grain.",
-    "about": "Pocket borrows from the small digital cameras people carried before phones took over. Color is a little thinner than life: reds cool toward raspberry, skies turn a plain, even blue, and greens step back. The corners darken, which pulls your eye to the middle of the frame. Contrast stays gentle and the grain is fairly strong, so flat areas have some texture instead of looking wiped clean. It suits pictures that shouldn't look planned: a table after dinner, friends in the street, whatever was in front of you.",
+    "description": "Pocket borrows from the small digital cameras people carried before phones. Cooler reds, quieter greens, darker corners, and grain that stays in the shadows.",
+    "about": "Pocket borrows from the small digital cameras people carried before phones took over. Color is a little thinner than life: reds cool toward raspberry, skies turn a plain, even blue, and greens step back. The corners darken, which pulls your eye to the middle of the frame. Contrast stays gentle. Grain gathers in the shadows, so dark areas feel rough while bright skies stay clean. It suits pictures that shouldn't look planned: a table after dinner, friends in the street, whatever was in front of you.",
     "traits": [
       "Cooler reds, quieter greens",
       "Gentle contrast, darker corners",
-      "Fairly strong grain"
+      "Grain in the shadows, clean skies"
     ],
     "goodFor": [
       "Snapshots of friends",
@@ -56,7 +56,7 @@
     "name": "Sunburn",
     "line": "Amber sun, olive shadows",
     "description": "Sunburn puts amber in the light and teal and olive in the shade. Turquoise skies, orange reds, and strong color for hard sun and long shadows.",
-    "about": "Sunburn splits the picture in two: amber where the light lands, teal and olive where it doesn't. Skies shift toward turquoise, trees go olive, and reds push into orange. Color is stronger than life, and the corners fall off, so the middle of the frame feels hotter. On snow, the difference between warm light and blue-green shade is easy to see. In a park full of color, it turns everything up at once. It's a look for hard sun and long shadows, and it isn't shy. Give it a simple subject and plenty of light.",
+    "about": "Sunburn splits the picture in two: amber where the light lands, teal and olive where it doesn't. Skies shift toward turquoise, trees go olive, and reds push into orange. Color runs strong, and the corners fall off, so the middle of the frame feels hotter. On snow, the difference between warm light and blue-green shade is easy to see. In a park full of color, it holds nothing back. It's a look for hard sun and long shadows, and it isn't shy. Give it a simple subject and plenty of light.",
     "traits": [
       "Amber light, teal and olive shade",
       "Strong color, orange reds",
@@ -89,8 +89,8 @@
     "slug": "soil",
     "name": "Soil",
     "line": "Rust, dark leaves, and rough grain",
-    "description": "Soil has the heaviest grain in Oqra. Reds turn to rust orange, greens go deep, clear skies turn teal, and rough surfaces feel rougher.",
-    "about": "Soil has the heaviest grain of the eleven and the most earth in its color. Reds turn to rust orange, greens go deep and dark, and yellows dry out. A clear sky turns teal, which makes the warm parts look warmer. Shadows are dense, with a faint plum cast. The grain is coarse enough to see across the whole frame, so surfaces feel rough: bark, brick, bamboo, worn paint. It shares some of Vapor's shifted color but keeps its feet on the ground. Reach for it when a scene has texture and you want people to notice.",
+    "description": "Soil has the heaviest grain of the eleven presets. Reds turn to rust orange, greens go deep, clear skies turn teal, and rough surfaces feel rougher.",
+    "about": "Soil has the heaviest grain of the eleven and the most earth in its color. Reds turn to rust orange, greens go deep and dark, and yellows dry out. A clear sky turns teal, which makes the warm parts look warmer. Shadows are dense, with a faint plum cast. The grain is easy to see everywhere but the darkest shadows, so surfaces feel rough: bark, brick, bamboo, worn paint. It shares some of Vapor's shifted color but keeps its feet on the ground. Reach for it when a scene has texture and you want people to notice.",
     "traits": [
       "Rust-orange reds, deep greens",
       "The heaviest grain of the eleven",
@@ -140,8 +140,8 @@
     "slug": "silver",
     "name": "Silver",
     "line": "Low color, deep blacks, crisp edges",
-    "description": "Silver takes away most of the color and adds contrast. Gray-blue skies, deep blacks, light grain, and no glow, so edges stay crisp.",
-    "about": "Silver removes most of the color and puts contrast in its place. What's left looks metallic: gray-blue skies, dull greens, and reds that stay red but lose their heat. Blacks are deep and arrive early, on purpose. Grain is the lightest of the eleven, and this is the only color recipe with no glow around highlights and no darkened corners, so edges stay crisp. It suits buildings, machines, cars, and winter streets. Expose for the bright side and let the shadows go. If they go further than you want, lift them in the editor.",
+    "description": "Silver turns the color down and the contrast up. Gray-blue skies, deep blacks, light grain, and no glow, so edges stay crisp.",
+    "about": "Silver turns the color down and puts contrast in its place. What's left looks metallic: gray-blue skies, dull greens, and reds that stay red but lose their heat. Blacks are deep and arrive early, on purpose. Grain is light, and this is the only color recipe with no glow around highlights and no darkened corners, so edges stay crisp. It suits buildings, machines, cars, and winter streets. Expose for the bright side and let the shadows go. If they go further than you want, lift them in the editor.",
     "traits": [
       "Low color, high contrast",
       "Deep blacks",
