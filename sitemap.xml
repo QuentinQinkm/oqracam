@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://oqra.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <!-- gallery.js loads these photos as they're needed, so crawlers can't find them on the page. -->
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://oqra.app/assets/img/scenes/scene-5.webp</image:loc></image:image>
   </url>
-  <url>
-    <loc>https://oqra.app/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <url><loc>https://oqra.app/privacy</loc></url>
+  <!-- recipes:start -->
+  <!-- recipes:end -->
 </urlset>

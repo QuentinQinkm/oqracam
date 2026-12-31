@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /p/
 
 Sitemap: https://oqra.app/sitemap.xml

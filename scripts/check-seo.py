@@ -9,6 +9,10 @@ Prints one line per problem and exits 1 if there are any.
 import json
 import struct
 import sys
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ElementTree
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -145,16 +149,66 @@ def check_structured_data(pages):
     check(app.get("installUrl") == STORE and app.get("sameAs") == [STORE], "/ SoftwareApplication doesn't link the App Store")
 
 
+def check_crawling(pages):
+    robots = (ROOT / "robots.txt").read_text()
+    # Shared recipe links are the site's natural backlinks; each one serves the home
+    # page, whose canonical credits them to "/".
+    check("Disallow" not in robots, "robots.txt blocks something")
+    check(f"Sitemap: {SITE}/sitemap.xml" in robots, "robots.txt doesn't name the sitemap")
+
+    names = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+             "i": "http://www.google.com/schemas/sitemap-image/1.1"}
+    images = {}
+    for url in ElementTree.parse(ROOT / "sitemap.xml").getroot().findall("s:url", names):
+        route = url.findtext("s:loc", "", names).removeprefix(SITE)
+        images[route] = [e.text or "" for e in url.findall("i:image/i:loc", names)]
+    check(images.keys() == pages.keys(),
+          f"sitemap and pages differ: {sorted(images.keys() ^ pages.keys())}")
+    for route, urls in images.items():
+        for url in urls:
+            check(url.startswith(SITE + "/") and (ROOT / url.removeprefix(SITE + "/")).is_file(),
+                  f"sitemap lists a missing image: {url}")
+    # gallery.js loads these as they're needed, so the page's HTML alone doesn't show them.
+    for n in range(1, 9):
+        check(f"{SITE}/assets/img/scenes/scene-{n}.webp" in images.get("/", []), f"sitemap is missing scene-{n}")
+    check('"not_found_handling": "404-page"' in (ROOT / "wrangler.jsonc").read_text(),
+          "wrangler.jsonc doesn't serve 404.html for missing pages")
+
+
 def check_source():
     pages = local_pages()
     check_metadata(pages)
     check_structured_data(pages)
+    check_crawling(pages)
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "oqra-site-check"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return response.status, response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode("utf-8", "replace")
+
+
+def check_live(origin):
+    routes = list(local_pages())
+    with ThreadPoolExecutor(8) as pool:
+        *pages, shared, missing = pool.map(fetch, [origin + r for r in [*routes, "/p/abc", "/no-such-page"]])
+    for route, (status, body) in zip(routes, pages):
+        check(status == 200, f"{route} returned {status}")
+        check(Page(body).canonical == SITE + route, f"{route} serves a different page's canonical")
+    status, body = shared
+    check(status == 200 and Page(body).canonical == SITE + "/", f"/p/abc returned {status}, or isn't the home page")
+    status, body = missing
+    check(status == 404 and "Not found" in body, f"/no-such-page returned {status} with {len(body)} characters")
 
 
 def main():
-    if sys.argv[1:]:
-        sys.exit("Usage: check-seo.py")
-    check_source()
+    arguments = sys.argv[1:]
+    if arguments and (len(arguments) != 2 or arguments[0] != "--live"):
+        sys.exit(__doc__)
+    check_live(arguments[1].rstrip("/")) if arguments else check_source()
     for problem in problems:
         print("FAIL", problem)
     print(f"{len(problems)} problem(s)" if problems else "All checks passed")
