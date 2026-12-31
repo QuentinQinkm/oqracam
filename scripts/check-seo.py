@@ -175,11 +175,50 @@ def check_crawling(pages):
           "wrangler.jsonc doesn't serve 404.html for missing pages")
 
 
+def check_links():
+    routes = {}
+    for path in [*ROOT.glob("*.html"), *ROOT.glob("recipes/*.html")]:
+        route = "/" + path.relative_to(ROOT).with_suffix("").as_posix()
+        routes["/" if route == "/index" else route] = Page(path.read_text())
+    for route, page in routes.items():
+        for link in page.links:
+            if not link.startswith(("/", "#")):
+                continue
+            target, _, anchor = link.partition("#")
+            check((target or route) in routes, f"{route} links to {link}, which doesn't exist")
+            check(not anchor or anchor in routes.get(target or route, page).ids, f"{route} links to a missing anchor: {link}")
+            # /support itself points back at the buying questions on the home page.
+            check(link != "/#support" or route == "/support", f"{route} links to /#support instead of /support")
+        for image in page.images:
+            for key in ("src", "data-src"):
+                source = image.get(key, "")
+                check(not source or (ROOT / source.lstrip("/")).is_file(), f"{route} shows a missing image: {source}")
+
+
+def check_support(pages):
+    email = "mailto:support@oqra.app"
+    home, support = pages["/"], pages.get("/support")
+    # The shipped app opens oqra.app/#support, so home keeps a section that answers it.
+    check("support" in home.ids and any(link.startswith(email) for link in home.links), "/ lost #support or its email")
+    # Redirects win over files, so this rule would hide the page.
+    check(not any(line.startswith("/support") for line in (ROOT / "_redirects").read_text().splitlines()),
+          "_redirects still redirects /support")
+    check(support is not None, "support.html is missing")
+    if support:
+        check(any(link.startswith(email) for link in support.links), "/support has no email address")
+        shared = {q.strip() for q in home.questions} & {q.strip() for q in support.questions}
+        check(not shared, f"/ and /support both answer {sorted(shared)}")
+        check(len(home.questions) == 5 and len(support.questions) == 4,
+              f"expected 5 questions on / and 4 on /support, found {len(home.questions)} and {len(support.questions)}")
+
+
 def check_source():
     pages = local_pages()
     check_metadata(pages)
     check_structured_data(pages)
     check_crawling(pages)
+    check_support(pages)
+    check_links()
 
 
 def fetch(url):
