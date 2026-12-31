@@ -7,6 +7,7 @@
 Prints one line per problem and exits 1 if there are any.
 """
 import json
+import re
 import struct
 import sys
 import urllib.error
@@ -23,6 +24,8 @@ HOME_TITLE = "Oqra Cam — creative iPhone camera built on film physics"
 HOME_DESCRIPTION = ("Oqra Cam is a creative camera for iPhone. Shape color, grain, and halation, "
                     "shoot with your own look, and share it as a link. No account needed.")
 
+RECIPES = ["std", "pocket", "golden", "sunburn", "vapor", "soil", "mild", "faint", "silver", "mono-r", "mono-g"]
+
 problems = []
 
 
@@ -38,7 +41,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.title, self.canonical, self.h1 = "", "", 0
         self.meta, self.images, self.links, self.scripts, self.ids = {}, [], [], [], set()
-        self.text, self.data, self.questions = "", [], []
+        self.text, self.data, self.questions, self.copies = "", [], [], []
         self._open = None
         self.feed(source)
 
@@ -46,6 +49,8 @@ class Page(HTMLParser):
         a = {k: v or "" for k, v in attrs}
         if a.get("id"):
             self.ids.add(a["id"])
+        if "data-copy" in a:
+            self.copies.append(a["data-copy"])
         if tag == "meta":
             key = a.get("name") or a.get("property")
             if key:
@@ -212,12 +217,47 @@ def check_support(pages):
               f"expected 5 questions on / and 4 on /support, found {len(home.questions)} and {len(support.questions)}")
 
 
+def check_recipes(pages):
+    index = pages.get("/recipes")
+    check(index is not None, "recipes.html is missing")
+    if index:
+        listed = [link for link in index.links if link.startswith("/recipes/")]
+        check(listed == [f"/recipes/{slug}" for slug in RECIPES], f"/recipes lists {listed}")
+    check("/recipes" in pages["/"].links, "/ doesn't link to /recipes")
+    folder = "/assets/img/recipes/"
+    shared = set()
+    for slug in RECIPES:
+        route = f"/recipes/{slug}"
+        page = pages.get(route)
+        if not page:
+            check(False, f"{route} is missing")
+            continue
+        photos = [image for image in page.images if image["src"].startswith(folder)]
+        wanted = [f"{folder}{name}" for name in
+                  ("original/snow.webp", f"{slug}/snow.webp", f"{slug}/rose.webp", f"{slug}/park.webp", f"{slug}/qr.png")]
+        check([image["src"] for image in photos] == wanted, f"{route} shows {[image['src'] for image in photos]}")
+        check(all(image.get("alt") and image.get("width") and image.get("height") for image in photos),
+              f"{route} has a photo without alt text or dimensions")
+        banner = re.fullmatch(r"app-id=6797194544, app-argument=(https://oqra\.app/p/[\w-]+)",
+                              page.meta.get("apple-itunes-app", ""))
+        check(banner is not None, f"{route} has no app banner that opens its recipe")
+        if banner:
+            check(page.copies == [banner[1]], f"{route} Copy link and app banner disagree")
+            shared.add(banner[1])
+        # Safari keeps a tapped same-domain link in the browser, so this would only load the home page.
+        check(not any("/p/" in link for link in page.links), f"{route} has a link that can't open the app")
+        words = len(page.text.split())
+        check(words >= 180, f"{route} has only {words} words")
+    check(len(shared) in (0, len(RECIPES)), "two recipe pages share the same recipe link")
+
+
 def check_source():
     pages = local_pages()
     check_metadata(pages)
     check_structured_data(pages)
     check_crawling(pages)
     check_support(pages)
+    check_recipes(pages)
     check_links()
 
 

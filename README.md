@@ -7,8 +7,9 @@ visible-spectrum gradient as the only colour, hard edges (no rounded corners).
 
 ## Structure
 
-Single page — everything lives in `index.html` with in-page anchor nav
-(`#features`, `#compare`, `#support`, `#build`, `#privacy`).
+The home page is `index.html`, with in-page anchor nav (`#features`, `#compare`,
+`#support`, `#build`, `#privacy`). The shipped app opens `/#support` and `/privacy`,
+so keep both working.
 
 ```
 index.html      ← the whole site: hero · features · before/after · CTA ·
@@ -16,6 +17,9 @@ index.html      ← the whole site: hero · features · before/after · CTA ·
 styles.css      ← design tokens (mirror the app) + all styles
 compare.js      ← before/after reveal slider + scene/preset pickers
 sideways.js     ← pinned sections where scrolling down moves a row left
+support.html    ← how-to and purchase questions (App Store support link)
+recipes.html    ← the presets on one photo; recipes/<preset>.html has one page each.
+                  Both are GENERATED, see "Updating the recipe pages"
 404.html        ← branded not-found page
 manifest.json · robots.txt · sitemap.xml
 
@@ -39,6 +43,19 @@ The before/after widget reads `assets/img/samples/<scene>_<og|golden|sunburn|win
 To refresh: develop each RAW with the app's harness (`filmbo-calibrate <Preset>.fbp
 --dng <file> --develop out.png`, `FILMBO_DEVELOP_LONGEDGE=1366`), decode the original
 with `CIRAWFilter`, then centre-crop to 1024² and encode with `cwebp -q 80`.
+
+## Updating the recipe pages
+
+`recipes.html`, `recipes/*.html`, `assets/img/recipes/` and the recipe entries in
+`sitemap.xml` are generated and committed. The copy is in `scripts/recipes.json`.
+After a preset changes in the app, or to edit the copy:
+
+- `python3 scripts/build-recipes.py render`: photos, QR codes, preview images
+- `python3 scripts/build-recipes.py pages`: the pages and sitemap entries
+- `python3 scripts/build-recipes.py check`: fails if a page is behind the app
+
+Then run `python3 scripts/check-seo.py`, which checks every page's title, description,
+preview image, links and sitemap entry. Add `--live https://oqra.app` after a deploy.
 
 ## Deploying — `oqra.app` on a header-capable host
 
