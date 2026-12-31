@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Oqra — a creative camera for iPhone</title>
-  <meta name="description" content="Oqra is a creative camera for iPhone, built on film physics. Build a preset from layers of dye, grain, and halation, then shoot with it, all on your device." />
+  <title>Oqra Cam — creative iPhone camera built on film physics</title>
+  <meta name="description" content="Oqra Cam is a creative camera for iPhone. Shape color, grain, and halation, shoot with your own look, and share it as a link. No account needed." />
   <link rel="canonical" href="https://oqra.app/" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -13,14 +13,14 @@
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Oqra — a creative camera for iPhone" />
-  <meta property="og:description" content="A creative camera for iPhone, built on film physics. Load a preset or build your own, all on device." />
+  <meta property="og:title" content="Oqra Cam — creative iPhone camera built on film physics" />
+  <meta property="og:description" content="Oqra Cam is a creative camera for iPhone. Shape color, grain, and halation, shoot with your own look, and share it as a link. No account needed." />
   <meta property="og:url" content="https://oqra.app/" />
-  <meta property="og:image" content="https://oqra.app/assets/img/oqra-icon-1024.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
+  <meta property="og:image" content="https://oqra.app/assets/img/og/home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://oqra.app/assets/img/oqra-icon-1024.png" />
+  <meta name="twitter:image" content="https://oqra.app/assets/img/og/home.jpg" />
 
   <link rel="stylesheet" href="/styles.css" />
   <link rel="icon" type="image/png" href="/assets/img/oqra-mark.png" />
@@ -33,26 +33,23 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebSite",
         "name": "Oqra",
+        "alternateName": "Oqra Cam",
+        "url": "https://oqra.app/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Oqra Cam",
+        "alternateName": "Oqra",
         "applicationCategory": "PhotographyApplication",
         "operatingSystem": "iOS 18+",
         "url": "https://oqra.app/",
+        "installUrl": "https://apps.apple.com/app/oqra-cam/id6797194544",
+        "sameAs": ["https://apps.apple.com/app/oqra-cam/id6797194544"],
         "image": "https://oqra.app/assets/img/oqra-icon-1024.png",
         "description": "A creative camera for iPhone, built on film physics: grain, halation, and dye, all on device. Load a preset or build your own and share it as a code.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Isn't this just a filter?", "acceptedAnswer": { "@type": "Answer", "text": "No. Oqra runs a film-physics engine — every shot is rebuilt from your full-resolution RAW through light-sensitive layers, with grain, halation, and dye. The look is part of the photo, not a filter laid on top." } },
-          { "@type": "Question", "name": "Does Oqra copy classic film stocks?", "acceptedAnswer": { "@type": "Answer", "text": "No. Oqra models how film behaves and leaves the look to you. Presets aren't meant to be exact replicas. They're for playing and experimenting." } },
-          { "@type": "Question", "name": "What is a preset, and how do I make or share one?", "acceptedAnswer": { "@type": "Answer", "text": "A preset is a look you load, then point and shoot. Build your own in the editor and save it to your collection. Every preset folds into a recipe: share it as a link or QR code, and anyone with Oqra can add it." } },
-          { "@type": "Question", "name": "Do my photos stay private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — everything develops on your phone. No account, no servers, nothing uploaded." } },
-          { "@type": "Question", "name": "What iPhone do I need, and do I need a Pro?", "acceptedAnswer": { "@type": "Answer", "text": "iPhone 12 or newer, or iPhone SE (3rd generation), and iOS 18 or later. You do not need a Pro — Pro models capture Apple ProRAW, every other iPhone captures full-resolution DNG, and Oqra develops both." } },
-          { "@type": "Question", "name": "What does Oqra cost?", "acceptedAnswer": { "@type": "Answer", "text": "Oqra is free to download. Start a 14-day free trial to use everything. It costs nothing and doesn't turn into a subscription. After that, unlock Oqra with a one-time purchase or a yearly plan, and share either with your family. Photos you've taken always stay in your album, ready to edit and export, unlocked or not." } },
-          { "@type": "Question", "name": "How do I restore a purchase or cancel the yearly plan?", "acceptedAnswer": { "@type": "Answer", "text": "On a new iPhone, tap Restore on Oqra's unlock page. To cancel the yearly plan, use Manage Subscription in Oqra or Settings › Apple Account › Subscriptions, at least a day before it renews." } }
-        ]
       }
     ]
   }
@@ -93,7 +90,7 @@
             <img class="hero__wordmark" src="/assets/img/hero/oqra-wordmark.svg" alt="Oqra" width="392" height="88" />
           </div>
           <div class="btn-row download-links" id="download">
-            <a class="btn btn--primary" href="https://apps.apple.com/us/app/oqra-cam/id6797194544">Download on the App Store</a>
+            <a class="btn btn--primary" href="https://apps.apple.com/app/oqra-cam/id6797194544">Download on the App Store</a>
           </div>
         </div>
         <img class="hero__device hero__device--camera"
@@ -112,8 +109,8 @@
              alt="The Oqra editor on an iPhone, with a red rose above the film-layer controls"
              width="1100" height="2268" decoding="async" />
         <p class="lead hero__lead">
-          A creative camera for iPhone, built on film physics. Stack layers, dye,
-          grain, and glow, see what comes out, and share it as a code.
+          Oqra Cam is a creative camera for iPhone, built on film physics. Stack
+          layers, dye, grain, and glow, see what comes out, and share it as a code.
         </p>
       </div>
 
@@ -432,7 +429,7 @@
       <a href="mailto:support@oqra.app">Contact</a>
     </nav>
     <div class="site-footer__tagline">Orchestra of Aura</div>
-    <div class="site-footer__legal">© 2026 Oqra</div>
+    <div class="site-footer__legal">© 2026 Oqra Cam</div>
   </div>
 </footer>
 
