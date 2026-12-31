@@ -92,7 +92,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; background: var(--bg); }
+html { background: var(--bg); }
+/* Only once loaded (scroll.js): the pinned sections change the page's height as they
+   start, which cancels a smooth jump and strands links like /#support at the top. */
+@media (prefers-reduced-motion: no-preference) {
+  html.is-loaded { scroll-behavior: smooth; }
+}
 
 
 /* Page light: a blurred copy of the photo on screen, behind all content. light.js picks
@@ -169,7 +174,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -56,6 +56,9 @@ var OqraScroll = (function () {
   function refresh() {
     if (!ticking) { ticking = true; requestAnimationFrame(tick); }
   }
+  window.addEventListener("load", function () {
+    requestAnimationFrame(function () { document.documentElement.classList.add("is-loaded"); });
+  });
   window.addEventListener("scroll", refresh, { passive: true });
   window.addEventListener("resize", refresh, { passive: true });
   window.addEventListener("pageshow", refresh);
