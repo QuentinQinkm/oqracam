@@ -55,7 +55,9 @@ const versionHTML = html => html.replace(/\b(href|src)=(["'])(\/[^"']*)\2/g,
     url.searchParams.set('v', version);
     return `${name}=${quote}${url.pathname}${url.search}${url.hash}${quote}`;
   });
-const html = new Map(files.filter(name => name.endsWith('.html')).map(name => [name, versionHTML(read(name))]));
+// The mirror serves only home and privacy; the other pages exist on the main site alone.
+const linkMainSite = html => html.replace(/\bhref="\/(support|recipes)(?=["/])/g, 'href="https://oqra.app/$1');
+const html = new Map(files.filter(name => name.endsWith('.html')).map(name => [name, linkMainSite(versionHTML(read(name)))]));
 const content = { home: html.get('index.html'), privacy: html.get('privacy.html'), notFound: html.get('404.html'), aasa: JSON.parse(read(aasaPath)) };
 const headers = {};
 let globalSection = false;
