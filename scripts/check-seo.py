@@ -249,7 +249,8 @@ def check_recipes(pages):
         # Safari keeps a tapped same-domain link in the browser, so this would only load the home page.
         check(not any("/p/" in link for link in page.links), f"{route} has a link that can't open the app")
         words = len(page.text.split())
-        check(words >= 180, f"{route} has only {words} words")
+        # The photos do the talking. Nav and footer count too, about 25 words.
+        check(words <= 90, f"{route} has {words} words, keep it under 90")
     check(len(shared) in (0, len(RECIPES)), "two recipe pages share the same recipe link")
 
 

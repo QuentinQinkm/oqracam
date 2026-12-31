@@ -859,24 +859,6 @@ strong { color: var(--ink); font-weight: var(--w-regular); }
   color: var(--ink-faint);
 }
 
-.recipe__text {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: clamp(24px, 4vw, 56px);
-  margin-top: clamp(32px, 5vw, 56px);
-}
-.recipe__text p { margin: 0; }
-.recipe__text ul { margin: 0; padding: 0; list-style: none; }
-.recipe__text li { padding: 9px 0; border-top: 1px solid var(--hairline); font-size: 15.5px; line-height: 1.45; }
-.recipe__label {
-  margin-bottom: 12px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .recipe__open {
   display: grid;
   grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
@@ -888,7 +870,6 @@ strong { color: var(--ink); font-weight: var(--w-regular); }
 }
 .recipe__open p { max-width: 560px; }
 .recipe__open .btn-row { margin-top: 24px; }
-.recipe__note.recipe__note { margin: 18px 0 0; font-size: 13px; color: var(--ink-faint); }
 
 .recipe__nav {
   display: flex;
@@ -906,11 +887,9 @@ strong { color: var(--ink); font-weight: var(--w-regular); }
 
 @media (max-width: 860px) {
   .recipe-grid { grid-template-columns: repeat(2, 1fr); }
-  .recipe__text { grid-template-columns: 1fr 1fr; }
-  .recipe__text > p { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .recipe__text, .recipe__open { grid-template-columns: 1fr; }
+  .recipe__open { grid-template-columns: 1fr; }
   .recipe__open img { max-width: 200px; }
 }
 

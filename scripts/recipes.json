@@ -4,187 +4,66 @@
     "name": "STD",
     "line": "Close to the scene, with visible grain",
     "description": "STD is the look Oqra starts with. Color stays close to what you saw, contrast is moderate, and grain is visible. The best base for building your own.",
-    "about": "STD is the look Oqra starts with, and the easiest place to begin. Color stays close to what you saw: reds stay red, leaves stay green, and a blue sky leans slightly toward cyan. Contrast is moderate, so snow keeps its texture while shadows stay dark. Grain shows in flat areas like sky and hides in busy ones. If you want to build your own look, start here. It has no strong opinion to undo, so every change you make is easy to see.",
-    "traits": [
-      "Natural color",
-      "Moderate contrast",
-      "Visible grain, light glow"
-    ],
-    "goodFor": [
-      "Everyday shooting",
-      "Travel and landscapes",
-      "A base for your own recipe"
-    ],
     "title": "STD, the standard look — iPhone camera recipe | Oqra Cam"
   },
   {
     "slug": "pocket",
     "name": "Pocket",
     "line": "Cool, plain color from the compact camera years",
-    "description": "Pocket borrows from the small digital cameras people carried before phones. Cooler reds, quieter greens, darker corners, and grain that stays in the shadows.",
-    "about": "Pocket borrows from the small digital cameras people carried before phones took over. Color is a little thinner than life: reds cool toward raspberry, skies turn a plain, even blue, and greens step back. The corners darken, which pulls your eye to the middle of the frame. Contrast stays gentle. Grain gathers in the shadows, so dark areas feel rough while bright skies stay clean. It suits pictures that shouldn't look planned: a table after dinner, friends in the street, whatever was in front of you.",
-    "traits": [
-      "Cooler reds, quieter greens",
-      "Gentle contrast, darker corners",
-      "Grain in the shadows, clean skies"
-    ],
-    "goodFor": [
-      "Snapshots of friends",
-      "Food and tables",
-      "Days out"
-    ]
+    "description": "Pocket borrows from the small digital cameras people carried before phones. Cooler reds, quieter greens, darker corners, and grain that stays in the shadows."
   },
   {
     "slug": "golden",
     "name": "Golden",
     "line": "Warm, peach-toned light",
-    "description": "Golden gives plain daylight a late-afternoon warmth: peach highlights, softer reds, muted greens, and a sky that drifts toward gray-green.",
-    "about": "Golden makes ordinary daylight look closer to the last hour before sunset. Highlights turn peach, so snow, stone, and pale wood pick up warmth. Blue skies lose their punch and drift toward a soft gray-green, which lets the warm parts lead. Reds relax, and greens become dry and muted. Shadows are left fairly neutral, so the picture feels warm without turning orange all over. Bright edges carry a noticeable glow. Use it when the light was good but the photo came out cold, or on an overcast day that could use some sun.",
-    "traits": [
-      "Peach highlights, neutral shadows",
-      "Muted greens and softer skies",
-      "Noticeable glow on bright edges"
-    ],
-    "goodFor": [
-      "Late afternoon",
-      "Snow, stone, and wood",
-      "Overcast days"
-    ]
+    "description": "Golden gives plain daylight a late-afternoon warmth: peach highlights, softer reds, muted greens, and a sky that drifts toward gray-green."
   },
   {
     "slug": "sunburn",
     "name": "Sunburn",
     "line": "Amber sun, olive shadows",
-    "description": "Sunburn puts amber in the light and teal and olive in the shade. Turquoise skies, orange reds, and strong color for hard sun and long shadows.",
-    "about": "Sunburn splits the picture in two: amber where the light lands, teal and olive where it doesn't. Skies shift toward turquoise, trees go olive, and reds push into orange. Color runs strong, and the corners fall off, so the middle of the frame feels hotter. On snow, the difference between warm light and blue-green shade is easy to see. In a park full of color, it holds nothing back. It's a look for hard sun and long shadows, and it isn't shy. Give it a simple subject and plenty of light.",
-    "traits": [
-      "Amber light, teal and olive shade",
-      "Strong color, orange reds",
-      "Darker corners"
-    ],
-    "goodFor": [
-      "Hard midday sun",
-      "Beaches and deserts",
-      "Long shadows"
-    ]
+    "description": "Sunburn puts amber in the light and teal and olive in the shade. Turquoise skies, orange reds, and strong color for hard sun and long shadows."
   },
   {
     "slug": "vapor",
     "name": "Vapor",
     "line": "Violet shadows, mint skies",
-    "description": "Vapor is the furthest recipe from real life: violet shadows, mint skies, orange reds, soft color bleed, and a wide glow around bright points.",
-    "about": "Vapor is the furthest recipe from real life. Shadows fill with violet, skies turn mint, and reds burn toward orange. Colors bleed softly into each other at the edges, and bright points get a wide glow, so the whole frame feels slightly unstable. Contrast is heavy, and dark areas go tinted rather than plain black. It takes over whatever you point it at, which is the reason to use it. Try it on signs, glass, wet streets, and anything lit from more than one side. For a more grounded take on the same shifted color, look at Soil.",
-    "traits": [
-      "Violet shadows, mint skies",
-      "Soft color bleed",
-      "Wide glow, heavy contrast"
-    ],
-    "goodFor": [
-      "Neon and signs",
-      "Night streets",
-      "Glass and reflections"
-    ]
+    "description": "Vapor is the furthest recipe from real life: violet shadows, mint skies, orange reds, soft color bleed, and a wide glow around bright points."
   },
   {
     "slug": "soil",
     "name": "Soil",
     "line": "Rust, dark leaves, and rough grain",
-    "description": "Soil has the heaviest grain of the eleven presets. Reds turn to rust orange, greens go deep, clear skies turn teal, and rough surfaces feel rougher.",
-    "about": "Soil has the heaviest grain of the eleven and the most earth in its color. Reds turn to rust orange, greens go deep and dark, and yellows dry out. A clear sky turns teal, which makes the warm parts look warmer. Shadows are dense, with a faint plum cast. The grain is easy to see everywhere but the darkest shadows, so surfaces feel rough: bark, brick, bamboo, worn paint. It shares some of Vapor's shifted color but keeps its feet on the ground. Reach for it when a scene has texture and you want people to notice.",
-    "traits": [
-      "Rust-orange reds, deep greens",
-      "The heaviest grain of the eleven",
-      "Dense shadows, teal skies"
-    ],
-    "goodFor": [
-      "Brick, bark, and worn paint",
-      "Autumn",
-      "Markets and workshops"
-    ]
+    "description": "Soil has the heaviest grain of the eleven presets. Reds turn to rust orange, greens go deep, clear skies turn teal, and rough surfaces feel rougher."
   },
   {
     "slug": "mild",
     "name": "Mild",
     "line": "Pink light, cool green shade",
-    "description": "Mild is gentle in color: a light pink in the highlights, green in the shade, lavender skies, and coral reds, with edges that feel less hard.",
-    "about": "Mild is soft in color rather than soft in focus. Highlights carry a light pink, shadows lean green, and the two meet without much fuss. A winter sky becomes lavender and rose. Reds move toward coral, and leaves go cool and pale. Color spills a little across edges, which takes the hardness out of fine detail without blurring the picture. The corners darken, so pale scenes still have a frame around them. Use it for blossoms, early mornings, and white walls, or for any day when the light was flat and you'd like it to feel kind.",
-    "traits": [
-      "Pink highlights, green shadows",
-      "Coral reds, cool leaves",
-      "Softer edges in color"
-    ],
-    "goodFor": [
-      "Blossoms and gardens",
-      "Early morning",
-      "Pale interiors"
-    ]
+    "description": "Mild is gentle in color: a light pink in the highlights, green in the shade, lavender skies, and coral reds, with edges that feel less hard."
   },
   {
     "slug": "faint",
     "name": "Faint",
     "line": "Washed color with a violet cast",
-    "description": "Faint turns color down. Blues drift toward violet, whites go slightly lilac, and shadows lose their color first, while bright edges keep a glow.",
-    "about": "Faint turns the volume down. Colors look washed, as if the print had spent years near a window. Blues drift toward violet, whites go slightly lilac, and the darkest areas lose their color before anything else does. Bright edges still glow, so the picture stays gentle instead of flat. It works when a photo is about quiet: an empty platform, fog, a room in the morning. It's less kind to scenes that depend on strong color. For those, try STD or Sunburn. Of all the recipes, this is the one that makes a new photo feel most like an old one.",
-    "traits": [
-      "Washed color, violet cast",
-      "Shadows lose color first",
-      "Strong glow on bright edges"
-    ],
-    "goodFor": [
-      "Fog and rain",
-      "Empty places",
-      "Quiet interiors"
-    ]
+    "description": "Faint turns color down. Blues drift toward violet, whites go slightly lilac, and shadows lose their color first, while bright edges keep a glow."
   },
   {
     "slug": "silver",
     "name": "Silver",
     "line": "Low color, deep blacks, crisp edges",
-    "description": "Silver turns the color down and the contrast up. Gray-blue skies, deep blacks, light grain, and no glow, so edges stay crisp.",
-    "about": "Silver turns the color down and puts contrast in its place. What's left looks metallic: gray-blue skies, dull greens, and reds that stay red but lose their heat. Blacks are deep and arrive early, on purpose. Grain is light, and this is the only color recipe with no glow around highlights and no darkened corners, so edges stay crisp. It suits buildings, machines, cars, and winter streets. Expose for the bright side and let the shadows go. If they go further than you want, lift them in the editor.",
-    "traits": [
-      "Low color, high contrast",
-      "Deep blacks",
-      "Light grain, no glow"
-    ],
-    "goodFor": [
-      "Architecture",
-      "Cars and machines",
-      "Winter streets"
-    ]
+    "description": "Silver turns the color down and the contrast up. Gray-blue skies, deep blacks, light grain, and no glow, so edges stay crisp."
   },
   {
     "slug": "mono-r",
     "name": "Mono R",
     "line": "Black and white, as if through a red filter",
-    "description": "Mono R is black and white as if through a red filter: red turns bright, blue turns dark, clouds stand out, and highlights keep a strong glow.",
-    "about": "Mono R is black and white as if through a red filter. Red things turn bright and blue things turn dark. Red roses come out almost white, a blue sky drops to gray, and pale clouds stand out against it. Bright edges have a strong glow, which gives highlights a soft outline. The tone is close to neutral, with a touch of warmth. It's the more dramatic of the two black and white recipes when there's sky in the frame. Shoot the same scene in Mono G to see how much one filter changes, because the two are close to opposites.",
-    "traits": [
-      "Reds go bright, blues go dark",
-      "Strong glow on bright edges",
-      "Close to neutral, slightly warm"
-    ],
-    "goodFor": [
-      "Skies and clouds",
-      "Landscapes",
-      "Red flowers and brick"
-    ]
+    "description": "Mono R is black and white as if through a red filter: red turns bright, blue turns dark, clouds stand out, and highlights keep a strong glow."
   },
   {
     "slug": "mono-g",
     "name": "Mono G",
     "line": "Black and white, as if through a green filter",
-    "description": "Mono G is black and white as if through a green filter: red turns dark, leaves stay bright, and the tone is cool with firm contrast.",
-    "about": "Mono G is black and white as if through a green filter. Here red turns dark: the roses that look almost white in Mono R come out nearly black, while leaves and pale stems stay bright. A blue sky stays light, so shapes read clearly against it. The tone is cool and the contrast is firm, with grain you can see in open sky. There's very little glow around bright edges, and the corners darken slightly. It works well where the subject is mostly green, or where you want a dark shape on a pale background.",
-    "traits": [
-      "Reds go dark, greens stay bright",
-      "Cool tone, firm contrast",
-      "Little glow, visible grain"
-    ],
-    "goodFor": [
-      "Leaves and forests",
-      "Silhouettes",
-      "Street scenes"
-    ]
+    "description": "Mono G is black and white as if through a green filter: red turns dark, leaves stay bright, and the tone is cool with firm contrast."
   }
 ]

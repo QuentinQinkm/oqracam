@@ -176,19 +176,16 @@ def shell(route, title, description, preview, main, head="", scripts=""):
 
 def photo(folder, scene, label, alt, lazy=True):
     loading = ' loading="lazy" decoding="async"' if lazy else ""
+    # Only the before and after pair needs naming.
+    caption = f"\n        <figcaption>{escape(label)}</figcaption>" if label else ""
     return f"""      <figure class="recipe__photo">
-        <img src="/assets/img/recipes/{folder}/{scene}.webp" alt="{escape(alt)}" width="{SIDE}" height="{SIDE}"{loading} />
-        <figcaption>{escape(label)}</figcaption>
+        <img src="/assets/img/recipes/{folder}/{scene}.webp" alt="{escape(alt)}" width="{SIDE}" height="{SIDE}"{loading} />{caption}
       </figure>"""
-
-
-def bullets(items):
-    return "\n".join(f"          <li>{escape(item)}</li>" for item in items)
 
 
 def recipe_page(recipe, link, previous, following):
     slug, name = recipe["slug"], recipe["name"]
-    developed = [photo(slug, scene, name, f"{alt}, developed with {name}", scene != "snow") for scene, alt in SCENES.items()]
+    developed = [photo(slug, scene, name if scene == "snow" else "", f"{alt}, developed with {name}", scene != "snow") for scene, alt in SCENES.items()]
     main = f"""<section class="recipe">
   <div class="container--wide">
     <p class="tag">Recipe</p>
@@ -198,25 +195,6 @@ def recipe_page(recipe, link, previous, following):
     <div class="recipe__photos">
 {photo("original", "snow", "Original", SCENES["snow"] + ", before developing", False)}
 {developed[0]}
-    </div>
-
-    <div class="recipe__text">
-      <p>{escape(recipe["about"])}</p>
-      <div>
-        <h2 class="recipe__label">What it does</h2>
-        <ul>
-{bullets(recipe["traits"])}
-        </ul>
-      </div>
-      <div>
-        <h2 class="recipe__label">Good for</h2>
-        <ul>
-{bullets(recipe["goodFor"])}
-        </ul>
-      </div>
-    </div>
-
-    <div class="recipe__photos">
 {developed[1]}
 {developed[2]}
     </div>
@@ -225,15 +203,12 @@ def recipe_page(recipe, link, previous, following):
       <img src="/assets/img/recipes/{slug}/qr.png" alt="QR code that opens {escape(name)} in Oqra Cam" width="720" height="720" loading="lazy" decoding="async" />
       <div>
         <h2>Shoot with {escape(name)}</h2>
-        <p>{escape(name)} comes with Oqra Cam. Want a fresh copy to take apart and
-          change? Scan the code with your iPhone. Or copy the link, tap + in your
-          collection, choose Import Recipe, and paste it. In Safari on iPhone, you
-          can also tap Open at the top of this page.</p>
+        <p>Scan with your iPhone, or copy the link and paste it under Import
+          Recipe. Needs the latest Oqra Cam.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="{STORE}">Get Oqra Cam</a>
           <button class="btn" type="button" data-copy="{link}">Copy recipe link</button>
         </div>
-        <p class="recipe__note">Needs the latest version of Oqra Cam.</p>
       </div>
     </div>
 
@@ -259,8 +234,7 @@ def index_page(recipes):
   <div class="container--wide">
     <p class="tag">Recipes</p>
     <h1>One photo, eleven ways.</h1>
-    <p class="lead">These are the presets that come with Oqra Cam. Each one is a recipe:
-      open it, see how it treats color, grain, and light, then change it into your own.</p>
+    <p class="lead">The presets that come with Oqra Cam.</p>
     <div class="recipe-grid">
 {tiles}
     </div>
